@@ -54,26 +54,3 @@ moveit+nxt
         microros_allocators.c
         custom_memory_manager.c
 
-
-
-## Configuracion de timmers:
-- Configuración de PWM (TIM 5)
-    - Pines usados en ambas STM: TIM5_CH1 = PA0, TIM5_CH2 = PA1, TIM5_CH3 = PA2.
-    - Prescaler=0
-    - Period=4199
-    - Con clock (TIM5 ≈ 84 MHz), eso te da: 20kHz
-- Encoders (TIM2/TIM3/TIM4)
-    - Pines usados TIM2: CH1: PA5, CH2: PB3
-    - Pines usados TIM3: CH1: PA6, CH2: PA7
-    - Pines usados TIM4: CH1: PB6, CH2: PB7
-    - Prescaler=0
-    - EncoderMode=TI12 (x4)
-    - IC1Filter=IC2Filter=4
-    - HAL_TIM_Encoder_Start(..., TIM_CHANNEL_ALL)
-
-  - sudo dmesg | tail -n 30
-  - ls -l /dev/ttyACM0
-  - docker run -it --rm --net=host --privileged -v /dev:/dev
-        microros/micro-ros-agent:humble
-        serial --dev /dev/ttyACM0 -v6
-
